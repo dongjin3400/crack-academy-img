@@ -27,9 +27,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:72px;align-items:center}
 .hero h1{font-size:clamp(30px,4vw,56px);line-height:1.28}
 .hero h1 span{color:var(--gold)}
-.zero{display:flex;gap:26px;align-items:center;margin-top:44px;padding-top:34px;border-top:1px solid var(--line)}
+.zero{display:flex;flex-direction:column;gap:14px;margin-top:44px;padding-top:34px;border-top:1px solid var(--line)}
 .zero b{font-family:Georgia,serif;font-weight:400;font-size:96px;line-height:.8;color:var(--gold)}
 .zero p{font-size:14.5px;color:#aeaa9f;max-width:430px}
+.zero .why{color:var(--text);font-size:15.5px;line-height:1.7}
 .zero strong{display:block;color:var(--text);font-weight:600;font-size:15.5px;margin-bottom:4px}
 .cover{aspect-ratio:936/1368;overflow:hidden;border:1px solid var(--line);background:#191c24}
 .cover img,.cover video{width:100%;height:100%;object-fit:cover;display:block}
@@ -121,7 +122,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
   .cover img,.cover video{object-position:50% 12%}
   .intro{display:contents}
   .hero h1{order:1}
-  .zero{order:3;gap:18px;margin-top:0;padding-top:0;border-top:0;align-items:flex-start}
+  .zero{order:3;gap:12px;margin-top:0;padding-top:0;border-top:0;align-items:flex-start}
   .zero b{font-size:68px;line-height:.9}
   .zero p{font-size:14px}
   .schedule{padding:24px 0 26px}
