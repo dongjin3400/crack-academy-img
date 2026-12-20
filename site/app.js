@@ -17,20 +17,21 @@
   }
 
   /* 인물 */
+  var GRADE = {"3학년":"3학년","2학년":"2학년","1-A 백은반":"1-A","1-B 청철반":"1-B"};
   var PEOPLE = MAIN.map(function(m){
-    return { n:m.n, full:m.full, g:"메인", aff:m.aff+" · "+m.rank, title:m.title, ex:EX_MAIN, first:m.first,
+    return { n:m.n, full:m.full, g:"메인", gs:[GRADE[m.aff.split(" · ")[0]]], aff:m.aff+" · "+m.rank, title:m.title, ex:EX_MAIN, first:"능력",
       rows:[["속성",m.elem],["과부하",m.overload],["집착 방식",m.way],["필살기",m.skill]], line:m.line };
   }).concat(CAST.map(function(c){
     var ex = exOf(c.n), rows = [];
     if(c.skill) rows.push(["기술",c.skill]);
     rows.push(["기록",c.d]);
     return { n:c.n, full:c.full, g:c.g, aff:c.aff, title:c.title, ex:ex,
-      first: ex.indexOf("기본")>=0 ? "기본" : ex.indexOf("능력")>=0 ? "능력" : "도감", rows:rows, line:"" };
+      first: ex.indexOf("능력")>=0 ? "능력" : ex.indexOf("기본")>=0 ? "기본" : "도감", rows:rows, line:"" };
   }));
 
   var grid = $("#grid"), shown = PEOPLE;
   function drawPeople(g){
-    shown = g==="전체" ? PEOPLE : PEOPLE.filter(function(p){ return p.g===g; });
+    shown = g==="전체" ? PEOPLE : PEOPLE.filter(function(p){ return p.g===g || (p.gs && p.gs.indexOf(g)>=0); });
     grid.textContent = "";
     shown.forEach(function(p, i){
       var b = el("button","card"); b.type = "button"; b.setAttribute("aria-label", p.full);
