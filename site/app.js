@@ -20,7 +20,7 @@
   var GRADE = {"3학년":"3학년","2학년":"2학년","1-A 백은반":"1-A","1-B 청철반":"1-B"};
   var PEOPLE = MAIN.map(function(m){
     return { n:m.n, full:m.full, g:"메인", gs:[GRADE[m.aff.split(" · ")[0]]], aff:m.aff+" · "+m.rank, title:m.title, ex:EX_MAIN, first:"능력",
-      rows:[["속성",m.elem],["과부하",m.overload],["집착 방식",m.way],["필살기",m.skill]], line:m.line };
+      rows:[["속성",m.elem],["범람증",m.overload],["집착 방식",m.way],["필살기",m.skill]], line:m.line };
   }).concat(CAST.map(function(c){
     var ex = exOf(c.n), rows = [];
     if(c.skill) rows.push(["기술",c.skill]);
